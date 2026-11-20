@@ -1,4 +1,4 @@
-FROM almalinux:8
+FROM almalinux:10
 
 # s6-overlay version
 ARG S6_OVERLAY_VERSION=3.2.3.2
@@ -17,7 +17,7 @@ COPY shibboleth.repo /etc/yum.repos.d/shibboleth.repo
 # And:
 # - remove default web server configuration files
 RUN echo "Installing web server ..." \
- && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux \
+ && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10 \
  && dnf install --skip-broken --rpmverbosity=critical --nodocs -q -y httpd mod_ssl \
  && echo "Installing Shibboleth ..." \
  && dnf install --skip-broken --rpmverbosity=critical --nodocs -q -y shibboleth.x86_64 shibboleth-embedded-ds \
