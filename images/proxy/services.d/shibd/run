@@ -1,7 +1,7 @@
-#!/usr/bin/with-contenv /bin/sh
+#!/command/with-contenv /bin/sh
 
 echo "Waiting for web server to start"
-s6-svwait -u /var/run/s6/services/httpd
+s6-svwait -u /run/service/httpd
 
 echo "Starting shibboleth"
 # Newer shibboleth RPMs (3.5.x) create the runtime directory via
