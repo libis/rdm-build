@@ -7,6 +7,7 @@
   "files": "Ficheros",
   "page": "Página",
   "asterisksIndicateRequiredFields": "Los asteriscos indican los campos obligatorios",
+  "asterisksRequiredDatasetFields": "Los asteriscos indican los campos de metadatos que los usuarios deberán completar al agregar un conjunto de datos a este dataverse.",
   "remove": "Eliminar",
   "add": "Agregar",
   "yes": "Sí",
@@ -31,6 +32,7 @@
   "allowPopups": "Debes habilitar las ventanas emergentes en tu navegador para abrir herramientas externas en una nueva ventana o pestaña.",
   "externalToolOpeningFailed": "Hubo un problema al abrir la herramienta externa. Por favor, inténtalo de nuevo.",
   "exportMetadata": "Exportar metadatos",
+  "exportMetadataError": "Hubo un problema al exportar los metadatos del dataset. Por favor, inténtalo de nuevo.",
   "pageNumberNotFound": {
     "heading": "Número de página no encontrado",
     "message": "El número de página solicitado no existe. Intenta con un número diferente."
@@ -48,6 +50,14 @@
   "citationBlock": {
     "learnAbout": "Aprender sobre",
     "standards": "Estándares de citación de datos"
+  },
+  "publicationRelationTypes": {
+    "IsCitedBy": "Es citado por",
+    "Cites": "Cita",
+    "IsSupplementTo": "Es suplemento de",
+    "IsSupplementedBy": "Es complementado por",
+    "IsReferencedBy": "Es referenciado por",
+    "References": "Referencia"
   },
   "datasetMetadataForm": {
     "metadataTip": {
@@ -128,7 +138,8 @@
       },
       "storage": {
         "label": "Almacenamiento",
-        "description": "Un servicio de almacenamiento que se usará para los conjuntos de datos en esta colección."
+        "description": "Un servicio de almacenamiento que se usará para los conjuntos de datos en esta colección.",
+        "inheritedOrDefaultOption": "Usar el driver de almacenamiento heredado o predeterminado ({{storageDriver}})"
       },
       "type": {
         "label": "Categoría",
@@ -220,6 +231,9 @@
     "selectFileMultiple": "Seleccionar ficheros para agregar",
     "dragDropSingle": "Arrastra y suelta el fichero aquí.",
     "dragDropMultiple": "Arrastra y suelta ficheros y/o directorios aquí.",
+    "uploadWidgetHelp": "Selecciona ficheros o arrástralos y suéltalos en el widget de carga. Máximo de {{maxFilesPerUpload}} ficheros por carga.",
+    "uploadWidgetMaxFilesHelp": "Máximo de {{maxFilesAvailableToUpload}} ficheros disponibles para cargar.",
+    "uploadWidgetStorageQuotaHelp": "Cuota de almacenamiento: {{storageQuotaRemaining}} restantes.",
     "cancelUpload": "Cancelar carga",
     "uploadFailed": "Ocurrió un error al cargar este fichero.",
     "loadingConfiguration": "Cargando configuración",
@@ -290,14 +304,21 @@
   },
   "downloadCitation": {
     "title": "Descargar cita",
+    "citeDataset": "Citar dataset",
+    "citeDataFile": "Citar archivo de datos",
     "viewStyledCitation": "Ver cita con estilo",
     "downloadEndNoteXML": "Descargar EndNote XML",
     "downloadRIS": "Descargar RIS",
     "downloadBibTeX": "Descargar BibTeX",
     "selectCSLStyle": "Seleccionar un estilo CSL",
+    "commonStyles": "Estilos comunes",
+    "moreStyles": "Más estilos",
     "citationInStyle": "Cita en estilo {{styleName}}",
     "downloadError": "Ocurrió un error al descargar la cita",
-    "styledCitation": "Cita con estilo"
+    "downloadSuccess": "Cita descargada correctamente",
+    "styledCitation": "Cita con estilo",
+    "styleFormatError": "Ocurrió un error al formatear la cita en el estilo seleccionado. Intente con otro estilo o vuelva a intentarlo más tarde.",
+    "copyCitationToClipboard": "Copiar cita al portapapeles"
   },
   "expandableContent": {
     "truncateMoreBtn": "Leer todo el {{contentName}}",

@@ -7,6 +7,7 @@
   "files": "Files",
   "page": "Page",
   "asterisksIndicateRequiredFields": "Asterisks indicate required fields",
+  "asterisksRequiredDatasetFields": "Asterisks indicate metadata fields that users will be required to fill out while adding a dataset to this dataverse.",
   "remove": "Remove",
   "add": "Add",
   "yes": "Yes",
@@ -31,6 +32,7 @@
   "allowPopups": "You must enable popups in your browser to open external tools in a new window or tab.",
   "externalToolOpeningFailed": "There was a problem opening the external tool. Please try again.",
   "exportMetadata": "Export Metadata",
+  "exportMetadataError": "There was a problem exporting the dataset metadata. Please try again.",
   "pageNumberNotFound": {
     "heading": "Page Number Not Found",
     "message": "The page number you requested does not exist. Please try a different page number."
@@ -48,6 +50,14 @@
   "citationBlock": {
     "learnAbout": "Learn About",
     "standards": "Data Citation Standards"
+  },
+  "publicationRelationTypes": {
+    "IsCitedBy": "Is Cited By",
+    "Cites": "Cites",
+    "IsSupplementTo": "Is Supplement To",
+    "IsSupplementedBy": "Is Supplemented By",
+    "IsReferencedBy": "Is Referenced By",
+    "References": "References"
   },
   "datasetMetadataForm": {
     "metadataTip": {
@@ -128,7 +138,8 @@
       },
       "storage": {
         "label": "Storage",
-        "description": "A storage service to be used for datasets in this collection."
+        "description": "A storage service to be used for datasets in this collection.",
+        "inheritedOrDefaultOption": "Use inherited or default storage driver ({{storageDriver}})"
       },
       "type": {
         "label": "Category",
@@ -218,8 +229,12 @@
     "accordionTitle": "Upload with HTTP via your browser",
     "selectFileSingle": "Select file to add",
     "selectFileMultiple": "Select files to add",
+    "selectFolder": "Select folder to add",
     "dragDropSingle": "Drag and drop file here.",
     "dragDropMultiple": "Drag and drop files and/or directories here.",
+    "uploadWidgetHelp": "Select files or drag and drop into the upload widget. Maximum of {{maxFilesPerUpload}} files per upload.",
+    "uploadWidgetMaxFilesHelp": "Maximum of {{maxFilesAvailableToUpload}} files available to upload.",
+    "uploadWidgetStorageQuotaHelp": "Storage quota: {{storageQuotaRemaining}} remaining.",
     "cancelUpload": "Cancel upload",
     "uploadFailed": "There was an error uploading this file.",
     "loadingConfiguration": "Loading configuration",
@@ -290,14 +305,21 @@
   },
   "downloadCitation": {
     "title": "Download Citation",
+    "citeDataset": "Cite Dataset",
+    "citeDataFile": "Cite Data File",
     "viewStyledCitation": "View Styled Citation",
     "downloadEndNoteXML": "Download EndNote XML",
     "downloadRIS": "Download RIS",
     "downloadBibTeX": "Download BibTeX",
     "selectCSLStyle": "Select a CSL Style",
+    "commonStyles": "Common Styles",
+    "moreStyles": "More Styles",
     "citationInStyle": "Citation in {{styleName}} style",
     "downloadError": "An error occurred while downloading the citation",
-    "styledCitation": "Styled Citation"
+    "downloadSuccess": "Citation downloaded successfully",
+    "styledCitation": "Styled Citation",
+    "styleFormatError": "An error occurred while formatting the citation in the selected style. Please try a different style or try again later.",
+    "copyCitationToClipboard": "Copy Citation to Clipboard"
   },
   "expandableContent": {
     "truncateMoreBtn": "Read full {{contentName}}",

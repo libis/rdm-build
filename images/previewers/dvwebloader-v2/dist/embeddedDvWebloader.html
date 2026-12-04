@@ -1,50 +1,55 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Upload Files</title>
     <!-- DVWebloader V2 Embedded Mode - for use in iframe within Dataverse JSF pages -->
-    <!-- Configuration: useS3Tagging comes from URL param (from Dataverse JVM setting) -->
+    <!-- Bundle: dataverse-frontend reusable components (dv-uploader). Dataverse passes siteUrl, datasetPid, key and dvLocale. -->
     <script>
-        window.dvWebloaderConfig = {
-            maxRetries: 3,
-            uploadTimeoutMs: 300000,
-            disableMD5Checksum: false
-        };
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            window.dvUploaderConfig = {
+                siteUrl: params.get('siteUrl') || window.location.origin,
+                datasetPid: params.get('datasetPid') || '',
+                apiKey: params.get('key') || undefined,
+                locale: params.get('dvLocale') || 'en'
+            };
+        })();
     </script>
     <style>
-        html, body { 
-            margin: 0; 
+        html, body {
+            margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: transparent;
         }
-        #root {
+        #dv-uploader {
+            display: block;
             padding: 10px;
         }
     </style>
-    <script type="module" src="dvwebloader-v2.js"></script>
+    <script type="module" src="reusable-components/dv-uploader.js"></script>
     <script>
         // Send height to parent for dynamic iframe sizing
         function sendHeightToParent() {
             const height = document.documentElement.scrollHeight;
             window.parent.postMessage({ type: 'dvwebloader-resize', height: height }, '*');
         }
-        
+
         // Observe DOM changes to detect when content size changes
         const resizeObserver = new ResizeObserver(sendHeightToParent);
-        
+
         document.addEventListener('DOMContentLoaded', function() {
             resizeObserver.observe(document.body);
             sendHeightToParent();
         });
-        
+
         // Also send on window resize
         window.addEventListener('resize', sendHeightToParent);
     </script>
 </head>
 <body>
-    <div id="root"></div>
+    <div id="dv-uploader"></div>
 </body>
 </html>

@@ -17,11 +17,13 @@ The original vanilla JavaScript file uploader. Located at `/dvwebloader/dvwebloa
 
 ### DVWebloader V2
 
-A React-based file uploader that reuses components from `dataverse-frontend`. Located at `/dvwebloader/dvwebloaderV2.html`.
+A React-based file uploader that reuses components from `dataverse-frontend`. Located at `/dvwebloader/dvwebloaderV2.html` (full page, e.g. as `:WebloaderUrl`) and `/dvwebloader/embeddedDvWebloader.html` (iframe mode; sends `dvwebloader-resize` messages with its height to the parent).
 
 - **Technology**: React 18, TypeScript, Vite
-- **Source**: Built from https://github.com/IQSS/dataverse-frontend (`src/standalone-uploader/`)
-- **Bundle size**: ~1.5MB (~400KB gzipped)
+- **Source**: the `dv-uploader` reusable component of https://github.com/IQSS/dataverse-frontend (`src/standalone-uploader/`)
+- **Bundle**: `dist/reusable-components/` holds `dv-uploader.js`, its `chunks/` and the `shared` translations (~1.6MB, CSS included in the JS)
+- **Authentication**: the `key` URL parameter is passed to the bundle as `apiKey` and sent as `X-Dataverse-Key`
+- **S3 tagging**: no client setting; single-part uploads send `x-amz-tagging` only when Dataverse signed the upload URL for it (i.e. unless the store has `disable-tagging=true`)
 
 ## DVWebloader URL Parameters
 
@@ -32,14 +34,7 @@ A React-based file uploader that reuses components from `dataverse-frontend`. Lo
 | `key` | Yes | - | User's API token for authentication |
 | `dvLocale` | No | `en` | Language locale (e.g., `en`, `de`, `fr`) |
 
-### V2-Only Parameters
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `useS3Tagging` | `true` | Set to `false` to disable S3 tagging (for MinIO compatibility) |
-| `maxRetries` | `3` | Maximum retries for multipart upload parts |
-| `uploadTimeoutMs` | `0` | Upload timeout in ms (`0` = unlimited) |
-| `disableMD5Checksum` | `false` | Set to `true` to skip checksum calculation |
+V2 ignores any other parameters (the old `useS3Tagging`, `maxRetries`, `uploadTimeoutMs` and `disableMD5Checksum` options no longer exist). If `siteUrl` is missing, V2 uses the origin it is served from.
 
 ## Usage Examples
 
@@ -49,9 +44,6 @@ https://previewers.example.com/dvwebloader/dvwebloader.html?siteUrl=https://data
 
 # DVWebloader V2
 https://previewers.example.com/dvwebloader/dvwebloaderV2.html?siteUrl=https://dataverse.example.edu&datasetPid=doi:10.5072/FK2/XXXXX&key=your-api-key&dvLocale=en
-
-# V2 with S3 tagging disabled (for MinIO)
-https://previewers.example.com/dvwebloader/dvwebloaderV2.html?siteUrl=...&datasetPid=...&key=...&useS3Tagging=false
 ```
 
 ## Building
@@ -65,5 +57,7 @@ make build-previewers
 This will:
 1. Clone/update the dataverse-previewers repository
 2. Clone/update the dvwebloader repository
-3. Build DVWebloader V2 from dataverse-frontend (if available)
+3. Clone/update and build the CDI Viewer
 4. Build the Docker image
+
+The DVWebloader V2 bundle is committed in `dvwebloader-v2/dist` and is not built by the Makefile. To refresh it, run `npm run build-reusable-components` in `dataverse-frontend` and copy `dv-uploader.js`, `chunks/*.js` and `locales/{en,es}/shared.json` from `dist-reusable-components/reusable-components/` into `dvwebloader-v2/dist/reusable-components/`, replacing the old chunks.

@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Dataverse WebLoader V2</title>
-        <!-- DVWebloader V2 Configuration - set before bundle loads -->
+        <!-- Bundle: dataverse-frontend reusable components (dv-uploader). Dataverse passes siteUrl, datasetPid, key and dvLocale. -->
         <script>
-            window.dvWebloaderConfig = {
-                useS3Tagging: false,  // Disabled for s3 compatibility
-                maxRetries: 3,
-                uploadTimeoutMs: 300000,
-                disableMD5Checksum: false
-            };
+            (function () {
+                var params = new URLSearchParams(window.location.search);
+                window.dvUploaderConfig = {
+                    siteUrl: params.get('siteUrl') || window.location.origin,
+                    datasetPid: params.get('datasetPid') || '',
+                    apiKey: params.get('key') || undefined,
+                    locale: params.get('dvLocale') || 'en'
+                };
+            })();
         </script>
         <style>
             body {
@@ -39,14 +42,6 @@
                 padding: 2px 6px;
                 border-radius: 4px;
             }
-            .helper-text {
-                font-size: 0.85rem;
-                color: #6c757d;
-                margin-bottom: 15px;
-            }
-            .helper-text a {
-                color: #0d6efd;
-            }
             .footer {
                 margin-top: 30px;
                 padding-top: 20px;
@@ -59,8 +54,7 @@
                 color: #0d6efd;
             }
         </style>
-        <!-- The bundle includes all CSS inlined via vite-plugin-css-injected-by-js -->
-        <script type="module" src="dvwebloader-v2.js"></script>
+        <script type="module" src="reusable-components/dv-uploader.js"></script>
     </head>
     <body>
         <div class="page-container">
@@ -68,21 +62,17 @@
                 <h1>Upload Files</h1>
                 <p class="dataset-info">Uploading to dataset: <code id="dataset-pid"></code></p>
             </header>
-            
-            <!-- React uploader mounts here -->
-            <div id="root"></div>
-            
+
+            <div id="dv-uploader"></div>
+
             <footer class="footer">
                 <a href="https://github.com/gdcc/dvwebloader" target="_blank" rel="noreferrer">DVWebloader V2</a>
                 <span> - Powered by Dataverse Frontend</span>
             </footer>
         </div>
-        
+
         <script>
-            // Extract datasetPid from URL and display it
-            const urlParams = new URLSearchParams(window.location.search);
-            const datasetPid = urlParams.get('datasetPid') || 'Unknown';
-            document.getElementById('dataset-pid').textContent = datasetPid;
+            document.getElementById('dataset-pid').textContent = window.dvUploaderConfig.datasetPid || 'Unknown';
         </script>
     </body>
 </html>
